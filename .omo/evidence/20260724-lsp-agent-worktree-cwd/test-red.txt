@@ -1,0 +1,42 @@
+bun test v1.3.14 (0d9b296a)
+
+packages/lsp-core/src/lsp/worktree-scope.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+error: Cannot find module './worktree-scope.js' from '<repo>/packages/lsp-core/src/lsp/worktree-scope.test.ts'
+-------------------------------
+
+
+packages/lsp-core/src/lsp/client-wrapper.test.ts:
+55 | export function resolvePathInsideContext(filePath: string): string {
+56 | 	const cwd = contextCwd();
+57 | 	const abs = resolve(cwd, filePath);
+58 | 	const canonical = canonicalizeExistingOrNearestAncestor(abs);
+59 | 	if (!isPathInside(cwd, canonical)) {
+60 | 		throw new LspInvalidPathError(`LSP file path must be inside request cwd: ${filePath}`);
+                                                                                            ^
+LspInvalidPathError: LSP file path must be inside request cwd: /var/folders/99/fjwt8jhx381cwqhx6spd343m0000gp/T/lsp-client-wrapper-family-DIGgOB/sibling/src/file.ts
+      at resolvePathInsideContext (<repo>/packages/lsp-core/src/lsp/client-wrapper.ts:60:88)
+      at run (node:async_hooks:62:22)
+      at <anonymous> (<repo>/packages/lsp-core/src/lsp/client-wrapper.test.ts:76:21)
+(fail) LSP client path confinement > sibling worktree scope > #given a target inside a linked worktree of the context repo #when resolving #then accepts the family member [2.50ms]
+55 | export function resolvePathInsideContext(filePath: string): string {
+56 | 	const cwd = contextCwd();
+57 | 	const abs = resolve(cwd, filePath);
+58 | 	const canonical = canonicalizeExistingOrNearestAncestor(abs);
+59 | 	if (!isPathInside(cwd, canonical)) {
+60 | 		throw new LspInvalidPathError(`LSP file path must be inside request cwd: ${filePath}`);
+                                                                                            ^
+LspInvalidPathError: LSP file path must be inside request cwd: /var/folders/99/fjwt8jhx381cwqhx6spd343m0000gp/T/lsp-client-wrapper-family-root-MjrNeK/sibling/src/file.ts
+      at resolvePathInsideContext (<repo>/packages/lsp-core/src/lsp/client-wrapper.ts:60:88)
+      at findWorkspaceRoot (<repo>/packages/lsp-core/src/lsp/client-wrapper.ts:34:14)
+      at run (node:async_hooks:62:22)
+      at <anonymous> (<repo>/packages/lsp-core/src/lsp/client-wrapper.test.ts:94:22)
+(fail) LSP client path confinement > sibling worktree scope > #given a target inside a linked worktree #when resolving workspace #then roots the workspace at the worktree [1.63ms]
+
+ 6 pass
+ 3 fail
+ 1 error
+ 6 expect() calls
+Ran 9 tests across 2 files. [317.00ms]

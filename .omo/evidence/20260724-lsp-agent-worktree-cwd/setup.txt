@@ -1,0 +1,5 @@
+session_cwd=/tmp/omo-lsp-cwd-repro.ef0Byx/main
+agent_worktree=/tmp/omo-lsp-cwd-repro.ef0Byx/sibling
+target_sibling=/tmp/omo-lsp-cwd-repro.ef0Byx/sibling/docs/example.md
+target_control=/tmp/omo-lsp-cwd-repro.ef0Byx/main/docs/example.md
+outside_target=/tmp/omo-lsp-cwd-outside.LDUvBk/file.ts

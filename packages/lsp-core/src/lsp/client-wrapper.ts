@@ -19,6 +19,7 @@ import { getLspManager, type LspManager } from "./manager.js";
 import { loadInstallDecision } from "./server-install-state.js";
 import { findServerForExtension } from "./server-resolution.js";
 import type { ServerLookupResult } from "./types.js";
+import { isSameGitWorktreeFamily } from "./worktree-scope.js";
 
 const WORKSPACE_MARKERS = [".git", "package.json", "pyproject.toml", "Cargo.toml", "go.mod", "pom.xml", "build.gradle"];
 
@@ -57,6 +58,7 @@ export function resolvePathInsideContext(filePath: string): string {
 	const abs = resolve(cwd, filePath);
 	const canonical = canonicalizeExistingOrNearestAncestor(abs);
 	if (!isPathInside(cwd, canonical)) {
+		if (isSameGitWorktreeFamily(cwd, canonical)) return canonical;
 		throw new LspInvalidPathError(`LSP file path must be inside request cwd: ${filePath}`);
 	}
 	return canonical;

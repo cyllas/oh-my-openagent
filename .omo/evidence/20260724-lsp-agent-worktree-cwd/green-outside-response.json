@@ -1,0 +1,1 @@
+{"jsonrpc":"2.0","id":13,"result":{"content":[{"type":"text","text":"LSP file path must be inside request cwd: /tmp/omo-lsp-cwd-outside.LDUvBk/file.ts"}],"isError":true}}
